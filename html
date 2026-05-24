@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>サムンドラ (Samundra) | 洋光台の本格インド・ネパールカレー</title>
+    <meta name="description" content="洋光台駅徒歩3分。本場スパイスを使用した本格インドカレーと焼きたてチーズナンが人気。テイクアウト・宴会予約受付中！">
+    <style>
+        /* ベース設定 */
+        :root {
+            --primary-color: #e67e22; /* 食欲をそそるオレンジ */
+            --secondary-color: #c0392b; /* アクセントの赤 */
+            --text-color: #2c3e50;
+            --bg-light: #f9f9f9;
+            --accent-gold: #f1c40f;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', sans-serif; }
+        body { color: var(--text-color); line-height: 1.6; background-color: #fff; }
+        img { max-width: 100%; height: auto; display: block; }
+        .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        /* ヘッダー */
+        header { background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
+        .header-wrap { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; }
+        .logo h1 { font-size: 24px; color: var(--primary-color); }
+        .logo span { font-size: 12px; display: block; color: #7f8c8d; }
+        .nav-btn { background: var(--secondary-color); color: #fff; padding: 10px 20px; border-radius: 5px; text-decoration: none; font-weight: bold; font-size: 14px; }
+
+        /* ヒーローセクション（認知容易性） */
+        .hero { background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1565557623262-b51c2513a641?q=80&w=1200') center/cover no-repeat; padding: 100px 0; text-align: center; color: #fff; }
+        .hero h2 { font-size: 32px; margin-bottom: 15px; font-weight: bold; }
+        .hero p { font-size: 18px; margin-bottom: 30px; }
+        .cta-group { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+        .btn { padding: 15px 30px; border-radius: 30px; text-decoration: none; font-weight: bold; display: inline-block; transition: 0.3s; }
+        .btn-main { background: var(--primary-color); color: #fff; }
+        .btn-sub { background: #fff; color: var(--text-color); }
+        .btn:hover { opacity: 0.9; transform: translateY(-2px); }
+
+        /* ハロー効果（Googleレビューの可視化） */
+        .proof-badge { background: #fff; border: 2px solid var(--accent-gold); border-radius: 10px; padding: 15px; display: inline-block; margin-top: -30px; position: relative; z-index: 10; box-shadow: 0 4px 15px rgba(0,0,0,0.1); text-align: center; left: 50%; transform: translateX(-50%); }
+        .proof-badge .stars { color: var(--accent-gold); font-size: 20px; }
+        .proof-badge p { margin: 0; font-weight: bold; font-size: 14px; }
+
+        /* セクション共通 */
+        section { padding: 60px 0; }
+        .section-title { text-align: center; font-size: 26px; margin-bottom: 40px; color: var(--text-color); position: relative; }
+        .section-title::after { content: ''; display: block; width: 50px; height: 3px; background: var(--primary-color); margin: 10px auto 0; }
+
+        /* 人気メニュー（バンドワゴン効果） */
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+        .menu-card { background: var(--bg-light); border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.05); position: relative; }
+        .badge-popular { position: absolute; top: 10px; left: 10px; background: var(--secondary-color); color: #fff; padding: 5px 10px; font-size: 12px; font-weight: bold; border-radius: 3px; }
+        .menu-info { padding: 20px; }
+        .menu-info h3 { font-size: 18px; margin-bottom: 5px; }
+        .menu-info .price { color: var(--secondary-color); font-weight: bold; font-size: 18px; }
+
+        /* コース料理（アンカリング・松竹梅の法則） */
+        .course-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; align-items: stretch; }
+        .course-card { border: 2px solid #e2e8f0; border-radius: 8px; padding: 30px 20px; text-align: center; display: flex; flex-direction: column; justify-content: space-between; }
+        .course-card.recommend { border-color: var(--primary-color); background: rgba(230,126,34,0.02); transform: scale(1.03); position: relative; }
+        .badge-recommend { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); background: var(--primary-color); color: #fff; padding: 5px 15px; border-radius: 20px; font-size: 12px; font-weight: bold; }
+        .course-card h3 { font-size: 20px; margin-bottom: 10px; }
+        .course-card .price { font-size: 28px; font-weight: bold; color: var(--text-color); margin-bottom: 15px; }
+        .course-card ul { list-style: none; text-align: left; margin-bottom: 20px; font-size: 14px; }
+        .course-card ul li { margin-bottom: 8px; padding-left: 15px; position: relative; }
+        .course-card ul li::before { content: '✓'; position: absolute; left: 0; color: var(--primary-color); }
+
+        /* 限定クーポン（脱プラットフォーム・直接注文インセンティブ） */
+        .coupon-sec { background: var(--bg-light); border: 2px dashed var(--secondary-color); border-radius: 10px; padding: 30px; text-align: center; margin-bottom: 40px; }
+        .coupon-sec h3 { color: var(--secondary-color); font-size: 22px; margin-bottom: 10px; }
+        
+        /* アクセス・店舗情報 */
+        .info-wrap { display: flex; flex-wrap: wrap; gap: 30px; }
+        .info-table { flex: 1; min-width: 300px; border-collapse: collapse; }
+        .info-table th, .info-table td { padding: 12px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+        .info-table th { width: 30%; color: #7f8c8d; }
+        .map-container { flex: 1; min-width: 300px; height: 350px; background: #e2e8f0; }
+
+        /* フッター */
+        footer { background: #2c3e50; color: #fff; text-align: center; padding: 20px 0; font-size: 14px; }
+
+        /* レレスポンシブ調整 */
+        @media (max-width: 768px) {
+            .hero h2 { font-size: 24px; }
+            .hero p { font-size: 15px; }
+            .course-card.recommend { transform: none; margin: 10px 0; }
+            .info-wrap { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ヘッダー -->
+    <header>
+        <div class="container header-wrap">
+            <div class="logo">
+                <h1>サムンドラ</h1>
+                <span>本格インド・ネパール料理 - 洋光台ショップ27</span>
+            </div>
+            <a href="tel:045-832-2630" class="nav-btn">📞 電話で予約</a>
+        </div>
+    </header>
+
+    <!-- ヒーローセクション -->
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h2>洋光台で味わう、スパイスの魔法。<br>本場インド・ネパールの本格カレー</h2>
+                <p>ショップ27内。焼きたてモチモチのチーズナンと贅沢スパイス</p>
+                <div class="cta-group">
+                    <a href="tel:045-832-2630" class="btn btn-main">お席のご予約・テイクアウトお電話 (045-832-2630)</a>
+                    <a href="https://www.ubereats.com/" target="_blank" rel="noopener" class="btn btn-sub">Uber Eatsでデリバリー注文</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ソーシャルプルーフ（信頼獲得） -->
+        <div class="proof-badge">
+            <span class="stars">★★★★★</span> 4.3
+            <p>Googleマップで地域高評価を獲得！</p>
+        </div>
+
+        <!-- 人気メニュー（バンドワゴン効果） -->
+        <section class="container">
+            <h2 class="section-title">当店おすすめの人気メニュー</h2>
+            <div class="menu-grid">
+                <div class="menu-card">
+                    <div class="badge-popular">一番人気</div>
+                    <img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?q=80&w=400" alt="バターチキンカレー">
+                    <div class="menu-info">
+                        <h3>バターチキンカレー ＆ チーズナン</h3>
+                        <p>濃厚でマイルドなトマトベースのカレーに、とろける特製チーズナンが相性抜群。</p>
+                        <p class="price">¥1,650 (セット合計)</p>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?q=80&w=400" alt="ネパールタリセット">
+                    <div class="menu-info">
+                        <h3>伝統のネパール タリセット</h3>
+                        <p>ダル（豆スープ）、カレー、ライス、おかずがワンプレートに。本場の家庭的な味わい。</p>
+                        <p class="price">¥1,350</p>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <img src="https://images.unsplash.com/photo-1626771424231-4917887f020e?q=80&w=400" alt="ほうれん草マトンカレー">
+                    <div class="menu-info">
+                        <h3>ほうれん草マトンカレー</h3>
+                        <p>鉄分豊富なほうれん草のコクと、柔らかく煮込んだ羊肉の深い旨味。</p>
+                        <p class="price">¥950</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 直接注文のインセンティブ設計 -->
+        <section class="container">
+            <div class="coupon-sec">
+                <h3>【ホームページ限定】直接テイクアウト特典</h3>
+                <p>お電話にて直接テイクアウトをご注文の際、「ホームページを見た」とお伝えいただくと、<br><strong>プレーンナンを1枚、またはソフトドリンク1杯を無料サービス</strong>いたします！</p>
+                <p style="font-size: 12px; color: #7f8c8d; margin-top: 10px;">※デリバリーサービス経由の注文は対象外となります。</p>
+            </div>
+        </section>
+
+        <!-- コース料理（松竹梅の法則） -->
+        <section class="container">
+            <h2 class="section-title">宴会・貸切パーティーコース</h2>
+            <div class="course-grid">
+                <div class="course-card">
+                    <div>
+                        <h3>カジュアル Aコース</h3>
+                        <div class="price">¥2,800<span style="font-size:14px;"> /名</span></div>
+                        <p style="color:#7f8c8d; font-size:13px; margin-bottom:15px;">2時間飲み放題付き</p>
+                        <ul>
+                            <li>選べる定番カレー2種</li>
+                            <li>焼き立てプレーンナン（食べ放題）</li>
+                            <li>グリーンサラダ</li>
+                            <li>タンドリーチキンチッカ</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="course-card recommend">
+                    <div class="badge-recommend">一番お得！当店イチオシ</div>
+                    <div>
+                        <h3>サムンドラ Bコース</h3>
+                        <div class="price">¥3,200<span style="font-size:14px;"> /名</span></div>
+                        <p style="color:#7f8c8d; font-size:13px; margin-bottom:15px;">2時間飲み放題付き</p>
+                        <ul>
+                            <li>すべてのカレーメニューから選択可能</li>
+                            <li><strong>人気のチーズナン</strong> ＆ プレーンナン（食べ放題）</li>
+                            <li>シーザーサラダ</li>
+                            <li>シークカバブ ＆ タンドリーチキン</li>
+                            <li>デザート</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div>
+                        <h3>プレミアム贅沢コース</h3>
+                        <div class="price">¥4,000<span style="font-size:14px;"> /名</span></div>
+                        <p style="color:#7f8c8d; font-size:13px; margin-bottom:15px;">3時間ゆったり飲み放題付き</p>
+                        <ul>
+                            <li>全メニュー対応（タイ・アジア料理含む全品）</li>
+                            <li>チーズナン含む全ナンメニュー食べ放題</li>
+                            <li>前菜盛り合わせ</li>
+                            <li>ミックスグリル（豪華肉料理プレート）</li>
+                            <li>本日の限定デザート</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- アジアンメニューの適切な配置（認知的不協和の解消） -->
+        <section style="background: var(--bg-light);">
+            <div class="container" style="text-align: center;">
+                <h2 class="section-title">本格タイ・アジアンメニューも充実</h2>
+                <p style="max-width: 600px; margin: 0 auto 30px; font-size: 15px;">
+                    当店ではカレーだけでなく、熟練のシェフが仕込むガパオライスやトムヤムクンなどの本格タイ料理もご用意。グループの皆様で多様なスパイス料理をお楽しみいただけます。
+                </p>
+            </div>
+        </section>
+
+        <!-- 店舗情報（ローカルSEO・アクセシビリティ） -->
+        <section class="container">
+            <h2 class="section-title">アクセス・店舗情報</h2>
+            <div class="info-wrap">
+                <table class="info-table">
+                    <tr>
+                        <th>店名</th>
+                        <td>サムンドラ (Samundra)</td>
+                    </tr>
+                    <tr>
+                        <th>住所</th>
+                        <td>〒235-0045 神奈川県横浜市磯子区洋光台3丁目1-1 ショップ27 1階<br><span style="font-size: 13px; color: #7f8c8d;">※洋光台駅から徒歩3分</span></td>
+                    </tr>
+                    <tr>
+                        <th>電話番号</th>
+                        <td><a href="tel:045-832-2630" style="color: var(--primary-color); font-weight: bold; text-decoration: none;">045-832-2630</a></td>
+                    </tr>
+                    <tr>
+                        <th>営業時間</th>
+                        <td>11:00 ～ 22:30 （L.O. 22:00）</td>
+                    </tr>
+                    <tr>
+                        <th>定休日</th>
+                        <td>年中無休（ショップ27の休館日に準ずる）</td>
+                    </tr>
+                    <tr>
+                        <th>設備</th>
+                        <td>総席数 35席（貸切：2名～35名様まで対応可能） / お子様連れ歓迎</td>
+                    </tr>
+                </table>
+                <div class="map-container">
+                    <!-- Googleマップの埋め込み（ショップ27周辺） -->
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3253.2504245584555!2d139.5937963!3d35.3792683!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60184497fa91cd93%3A0xe54eefef60bb54a7!2z44CSMjM1LTAwNDUg56We5aWI5bed55yM5qiq5rWc5biC56Ov5a2Q5Yy65rSL5YWJ5YjCsTMMS0x!5e0!3m2!1sja!2sjp!4v1700000000000!5m2!1sja!2sjp" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- フッター -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 サムンドラ (Samundra) 洋光台店. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
